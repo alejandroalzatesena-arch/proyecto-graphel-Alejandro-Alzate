@@ -1,0 +1,460 @@
+
+:root {
+    
+    --color-principal: #344047;     
+    --color-secundario: #e8491d;   
+    --color-acento: #4c6270;       
+    --color-footer: #337ab7;       
+    --color-fondo-claro: #f4f4f4;  
+    --color-texto-claro: #ffffff;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-fondo-claro);
+    color: var(--color-principal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-texto-claro);
+}
+
+.contenedor {
+    width: 90%;
+    margin: auto;
+    overflow: hidden;
+}
+
+.boton-rojo {
+    background: var(--color-secundario);
+    color: var(--color-texto-claro);
+    border: none;
+    padding: 10px 20px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+
+.cabecera {
+    background: var(--color-principal);
+    color: var(--color-texto-claro);
+    padding-top: 5px;
+    border-bottom: var(--color-secundario) 3px solid;
+}
+
+.cabecera .contenedor {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    min-height: 50px; 
+}
+
+.cabecera .logo {
+    font-size: 24px;
+}
+
+
+.menu-toggle-checkbox {
+    display: none;
+}
+
+
+.menu-toggle {
+    display: block; 
+    cursor: pointer;
+    padding: 10px 0;
+    width: 30px;
+    z-index: 1001;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin: 6px 0;
+    background-color: var(--color-texto-claro);
+    transition: all 0.3s ease;
+}
+
+
+#menu-principal {
+    display: none; 
+    position: absolute;
+    top: 53px; 
+    left: 0;
+    width: 100%;
+    background-color: var(--color-principal); 
+    border-top: 1px solid var(--color-secundario);
+    z-index: 1000;
+}
+
+#menu-principal ul {
+    display: flex;
+    flex-direction: column; 
+    padding: 10px 0;
+}
+
+#menu-principal li {
+    padding: 10px 20px;
+    border-bottom: 1px solid #4a5d6a; 
+    text-align: center;
+    font-size: 16px;
+}
+#menu-principal li:last-child {
+    border-bottom: none;
+}
+.cabecera .activo a {
+    color: var(--color-secundario); 
+    font-weight: bold;
+}
+
+
+.menu-toggle-checkbox:checked ~ #menu-principal {
+    display: block;
+}
+
+
+.menu-toggle-checkbox:checked + .menu-toggle .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.menu-toggle-checkbox:checked + .menu-toggle .bar:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle-checkbox:checked + .menu-toggle .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+
+
+#banner-principal {
+    min-height: 400px;
+    background: var(--color-principal); 
+    color: var(--color-texto-claro);
+    text-align: center;
+    padding-top: 50px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    
+  
+    background-image: url('img/cabecera.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+#banner-principal::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-principal); 
+    opacity: 0.7; 
+    z-index: 0;
+}
+
+#banner-principal .contenedor {
+    position: relative;
+    z-index: 1;
+}
+
+#banner-principal h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    z-index: 1;
+}
+
+#banner-principal p {
+    font-size: 18px;
+    padding: 0 10px;
+    z-index: 1;
+}
+
+
+
+#boletin {
+    background: var(--color-principal); 
+    color: var(--color-texto-claro);
+    padding: 15px 0;
+    border-bottom: var(--color-secundario) 3px solid;
+    text-align: center;
+}
+
+#boletin p {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+#boletin form input[type="email"] {
+    padding: 5px;
+    margin-bottom: 10px;
+    width: 100%;
+    min-width: 250px;
+    border: none;
+}
+
+#boletin form button {
+    width: 100%;
+}
+
+#cajas-info {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#cajas-info .caja {
+    margin: 20px 0;
+    padding: 20px;
+}
+
+#cajas-info .caja img {
+    width: 90px;
+    margin-bottom: 10px;
+}
+
+
+.contenido-principal {
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column; 
+    gap: 20px;
+    flex-grow: 1; 
+}
+
+
+#nosotros-info, 
+#lista-servicios,
+#formulario-contacto {
+    flex: 3; 
+}
+
+
+#lateral {
+    flex: 1; 
+}
+
+
+#nosotros-info h2, #lista-servicios h2, #formulario-contacto h2 {
+    color: var(--color-secundario); 
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+#nosotros-info .fondo-gris {
+    background: var(--color-acento); 
+    color: var(--color-texto-claro);
+    padding: 15px;
+    margin: 15px 0;
+    line-height: 1.8;
+}
+
+#nosotros-info .img-laptop {
+    background: url('img/891.jpg') no-repeat 0 0;
+    min-height: 250px;
+    background-size: cover;
+    background-position: center;
+    margin-top: 20px;
+}
+
+
+.servicio-caja {
+    padding: 15px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    background: var(--color-fondo-claro); 
+}
+.servicio-caja h3 {
+    margin-bottom: 5px;
+    color: var(--color-principal);
+}
+.servicio-caja .precio {
+    color: var(--color-secundario); 
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+#formulario-contacto form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#formulario-contacto form input[type="text"],
+#formulario-contacto form input[type="email"],
+#formulario-contacto form input[type="tel"],
+#formulario-contacto form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+#formulario-contacto form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.enviar-form {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+#lateral .caja-oscura {
+    background: var(--color-acento); 
+    color: var(--color-texto-claro);
+    padding: 15px;
+}
+
+#lateral .caja-oscura h3 {
+    margin-bottom: 10px;
+    color: var(--color-texto-claro);
+    border-bottom: 1px solid var(--color-texto-claro);
+    padding-bottom: 5px;
+}
+
+
+#lateral .mapa-google-interactivo {
+    height: 250px; /* Altura para el mapa interactivo */
+    width: 100%;
+    margin-top: 15px; 
+    border: 1px solid #ccc;
+}
+
+
+#lateral .mapa-google-interactivo iframe {
+    width: 100%;
+    height: 100%;
+}
+
+
+
+footer {
+    background: var(--color-footer); 
+    color: var(--color-texto-claro);
+    text-align: center;
+    padding: 15px 0;
+    margin-top: auto; 
+}
+
+
+@media(min-width: 768px) {
+    
+
+    .menu-toggle-checkbox,
+    .menu-toggle {
+        display: none; 
+    }
+
+    .cabecera .contenedor {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+ 
+    #menu-principal {
+        display: block !important;
+        position: static;
+        width: auto;
+        border: none;
+    }
+
+    #menu-principal ul {
+        display: flex; 
+        flex-direction: row;
+        padding-bottom: 0;
+        align-items: center;
+    }
+    
+    #menu-principal li {
+        display: inline;
+        margin-left: 20px;
+        padding: 5px 0;
+        border-bottom: none;
+    }
+
+
+    #boletin .contenedor {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #boletin p {
+        margin-bottom: 0;
+        flex: 1;
+        text-align: left;
+    }
+
+    #boletin form {
+        display: flex;
+        align-items: center;
+        flex: 1;
+        gap: 10px;
+    }
+
+    #boletin form input[type="email"] {
+        flex: 1;
+        margin-bottom: 0;
+        min-width: 0; 
+    }
+
+    #boletin form button {
+        width: auto;
+    }
+
+        #cajas-info {
+        display: flex;
+        gap: 20px;
+    }
+    
+    #cajas-info .caja {
+        flex: 1;
+        margin: 20px 0;
+    }
+
+   
+    .contenido-principal {
+        flex-direction: row; 
+    }
+
+    #nosotros-info, 
+    #lista-servicios,
+    #formulario-contacto {
+        flex: 3; 
+    }
+
+    #lateral {
+        flex: 1;
+    }
+    
+    #lateral .mapa-google-interactivo {
+        height: 300px; 
+    }
+}
